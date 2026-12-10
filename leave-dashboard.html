@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leave Dashboard : 2025 – 2026</title>
+<title>Leave Summary</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
 
@@ -412,8 +412,10 @@
 
   .pbars { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
   .pbar-row { display: grid; grid-template-columns: 10px 1fr 20px; align-items: center; gap: 5px; }
+  .pbar-row.has-upcoming { grid-template-columns: 10px 1fr 42px; }
   .pbar-label { font-size: 8px; font-weight: 700; color: var(--text-light); text-align: center; }
   .pbar-track { height: 5px; background: var(--cal-h0); border-radius: 3px; overflow: hidden; }
+  .pbar-track.split { display: flex; }
   .pbar-fill { height: 100%; border-radius: 3px; }
   .pbar-fill.ramo { background: var(--ramo); }
   .pbar-fill.terry { background: var(--terry); }
@@ -502,6 +504,7 @@
   .bar-fill.terry { background: var(--terry); }
   .bar-fill.nadene { background: var(--nadene); }
 
+  .bar-fill.planned { background: var(--planned); }
   .bar-fill.lighter { opacity: 0.45; }
 
   .bar-value {
@@ -630,8 +633,8 @@ function toggleTheme(){
 
 <div class="header">
   <div class="header-label">Nedbank Design Studio</div>
-  <h1>Leave Summary <span>2025 & 2026</span></h1>
-  <p class="subtitle">Ramo Phalatse · TB · NB — extracted from HR calendar screenshots</p>
+  <h1>Leave Summary <span>2025–2026</span></h1>
+  <p class="subtitle">Ramo Phalatse · TB · NB — Team Absence Calendar · captured 10 December 2026</p>
 </div>
 
 <!-- Summary Cards -->
@@ -662,14 +665,14 @@ function toggleTheme(){
       </div>
       <div class="card-divider"></div>
       <div class="card-year">
-        <div class="card-year-label">2026 YTD</div>
-        <div class="card-days">28<span class="card-days-proj" title="Projected full-year total, including planned Sep–Dec leave">→42*</span></div>
-        <div class="card-days-label">days (Jan–Aug)</div>
+        <div class="card-year-label">2026</div>
+        <div class="card-days">33<span class="card-days-proj" title="Projected 2026 total, including 11 planned December days">→44*</span></div>
+        <div class="card-days-label">Recorded → 31 Dec projection*</div>
       </div>
     </div>
     <div class="card-avg">
-      <div class="card-avg-label">2026 monthly avg</div>
-      <div class="card-avg-val">3.5 days<span class="card-avg-proj" title="Projected monthly average for the full year">→3.5*</span></div>
+      <div class="card-avg-label">Monthly avg (Jan–Nov)</div>
+      <div class="card-avg-val">3.0 days<span class="card-avg-proj" title="Projected monthly average for the full year">→3.7*</span></div>
     </div>
   </div>
 
@@ -684,14 +687,14 @@ function toggleTheme(){
       </div>
       <div class="card-divider"></div>
       <div class="card-year">
-        <div class="card-year-label">2026 YTD</div>
-        <div class="card-days">27</div>
-        <div class="card-days-label">days (Jan–Aug)</div>
+        <div class="card-year-label">2026</div>
+        <div class="card-days">32<span class="card-days-proj" title="Projected 2026 total, including 12 booked December days">→44*</span></div>
+        <div class="card-days-label">Recorded → 31 Dec projection*</div>
       </div>
     </div>
     <div class="card-avg">
-      <div class="card-avg-label">2026 monthly avg</div>
-      <div class="card-avg-val">3.4 days</div>
+      <div class="card-avg-label">Monthly avg (Jan–Nov)</div>
+      <div class="card-avg-val">2.8 days</div>
     </div>
   </div>
 
@@ -706,14 +709,14 @@ function toggleTheme(){
       </div>
       <div class="card-divider"></div>
       <div class="card-year">
-        <div class="card-year-label">2026 YTD</div>
-        <div class="card-days">34</div>
-        <div class="card-days-label">days (Jan–Aug)</div>
+        <div class="card-year-label">2026</div>
+        <div class="card-days">51<span class="card-days-proj" title="Projected 2026 total, including 10 booked December days">→61*</span></div>
+        <div class="card-days-label">Recorded → 31 Dec projection*</div>
       </div>
     </div>
     <div class="card-avg">
-      <div class="card-avg-label">2026 monthly avg</div>
-      <div class="card-avg-val">4.3 days</div>
+      <div class="card-avg-label">Monthly avg (Jan–Nov)</div>
+      <div class="card-avg-val">4.5 days</div>
     </div>
   </div>
 </div>
@@ -722,7 +725,7 @@ function toggleTheme(){
 <p class="section-title">Average leave days per month by person & year</p>
 <div class="chart-wrap">
   <div class="chart-title">Monthly Leave Average Comparison</div>
-  <div class="chart-sub">2025 full year vs 2026 YTD (Jan–Aug, all three). "2026 Proj." (Ramo only, light green*) blends actual Jan–Aug with planned Sep–Dec from the 2026 leave plan. Max scale: 5 days/month.</div>
+  <div class="chart-sub">Compares 2025 with January–November 2026. December is partial through the 10th. Ramo’s full-year projection includes 11 planned December days.</div>
 
   <div class="bar-chart">
 
@@ -739,18 +742,16 @@ function toggleTheme(){
     <div class="bar-group">
       <div class="bar-group-label">2026 YTD</div>
       <div class="bar-track">
-        <div class="bar-fill ramo" style="width:70%"></div>
-        <!-- 3.5/5 = 70% -->
+        <div class="bar-fill ramo" style="width:60%"></div>
       </div>
-      <div class="bar-value">3.5 days/mo</div>
+      <div class="bar-value">3.0 days/mo</div>
     </div>
     <div class="bar-group">
       <div class="bar-group-label">2026 Proj.</div>
       <div class="bar-track">
-        <div class="bar-fill planned" style="width:70%"></div>
-        <!-- 3.5/5 = 70% -->
+        <div class="bar-fill planned" style="width:74%"></div>
       </div>
-      <div class="bar-value">3.5 days/mo*</div>
+      <div class="bar-value">3.7 days/mo*</div>
     </div>
 
     <div style="height:8px"></div>
@@ -768,10 +769,9 @@ function toggleTheme(){
     <div class="bar-group">
       <div class="bar-group-label">2026 YTD</div>
       <div class="bar-track">
-        <div class="bar-fill terry" style="width:68%"></div>
-        <!-- 3.4/5 = 68% -->
+        <div class="bar-fill terry" style="width:56%"></div>
       </div>
-      <div class="bar-value">3.4 days/mo</div>
+      <div class="bar-value">2.8 days/mo</div>
     </div>
 
     <div style="height:8px"></div>
@@ -789,10 +789,9 @@ function toggleTheme(){
     <div class="bar-group">
       <div class="bar-group-label">2026 YTD</div>
       <div class="bar-track">
-        <div class="bar-fill nadene" style="width:86%"></div>
-        <!-- 4.3/5 = 86% -->
+        <div class="bar-fill nadene" style="width:90%"></div>
       </div>
-      <div class="bar-value">4.3 days/mo</div>
+      <div class="bar-value">4.5 days/mo</div>
     </div>
 
   </div>
@@ -804,7 +803,7 @@ function toggleTheme(){
     </div>
     <div class="chart-year-badge">
       <div class="swatch full" style="background:#10a867"></div>
-      2026 YTD (coverage varies by person)
+      2026 average (Jan–Nov)
     </div>
   </div>
 </div>
@@ -825,11 +824,11 @@ function toggleTheme(){
   </div>
   <div class="cal-legend-group">
     <div class="cal-legend-person-dot" style="background:var(--green-light); border:1.5px solid #007a3d;"></div>
-    <span>Verified specific leave day (Ramo only — exact date confirmed against HR calendar)</span>
+    <span>Recorded leave day (Ramo’s calendar)</span>
   </div>
   <div class="cal-legend-group">
     <div class="cal-legend-person-dot" style="background:var(--planned); border:1.5px solid var(--planned-border);"></div>
-    <span>Planned leave day (Ramo only — from the 2026 leave plan, Sep–Dec)</span>
+    <span>Upcoming leave (* in monthly totals)</span>
   </div>
   <div class="cal-legend-group">
     <div class="cal-legend-swatch" style="background:var(--holiday); border-radius:4px;"></div>
@@ -1025,7 +1024,7 @@ function toggleTheme(){
 
 <div class="year-block">
   <div class="year-title">2026</div>
-  <div class="year-total">Totals to date (Jan–Aug, all three): <strong>Ramo 28</strong> · <strong style="color:var(--terry-dark)">TB 27</strong> · <strong style="color:var(--nadene-dark)">NB 34</strong> days · Ramo's planned Sep–Dec (light green, marked *): <strong style="color:var(--planned-border)">14 more days</strong>, projecting to <strong>42 for the year</strong> — 3 days remaining against the 45-day budget</div>
+  <div class="year-total">Recorded through 10 December 2026: <strong>Ramo 33</strong> · <strong style="color:var(--terry-dark)">TB 32</strong> · <strong style="color:var(--nadene-dark)">NB 51</strong> days. Projected through 31 December*: <strong>Ramo 44</strong> · <strong style="color:var(--terry-dark)">TB 44</strong> · <strong style="color:var(--nadene-dark)">NB 61</strong> days. Ramo has <strong>1 day in reserve</strong> against his 45-day budget.</div>
   <div class="year-grid">
     <div class="month h0">
       <div class="month-head"><span class="month-name">January</span></div>
@@ -1136,26 +1135,26 @@ function toggleTheme(){
       <div class="week"><span class="day" style="grid-column:1">24</span><span class="day" style="grid-column:2">25</span><span class="day" style="grid-column:3">26</span><span class="day" style="grid-column:4">27</span><span class="day" style="grid-column:5">28</span><span class="day" style="grid-column:6">29</span><span class="day" style="grid-column:7">30</span></div>
       <div class="week"><span class="day" style="grid-column:1">31</span><span class="day pad" style="grid-column:2"></span><span class="day pad" style="grid-column:3"></span><span class="day pad" style="grid-column:4"></span><span class="day pad" style="grid-column:5"></span><span class="day pad" style="grid-column:6"></span><span class="day pad" style="grid-column:7"></span></div>
       <div class="pbars">
-        <div class="pbar-row"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill ramo" style="width:13%"></div></div><span class="pbar-val">2</span></div>
-        <div class="pbar-row"><span class="pbar-label">T</span><div class="pbar-track"><div class="pbar-fill terry" style="width:20%"></div></div><span class="pbar-val">3</span></div>
-        <div class="pbar-row"><span class="pbar-label">N</span><div class="pbar-track"><div class="pbar-fill nadene" style="width:33%"></div></div><span class="pbar-val">5</span></div>
+        <div class="pbar-row" title="Recorded: 6–7 Aug"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill ramo" style="width:13%"></div></div><span class="pbar-val">2</span></div>
+        <div class="pbar-row" title="Recorded: 13, 17–19 Aug"><span class="pbar-label">T</span><div class="pbar-track"><div class="pbar-fill terry" style="width:27%"></div></div><span class="pbar-val">4</span></div>
+        <div class="pbar-row" title="Recorded: 11–14, 24–28, 31 Aug. 10 Aug was a public holiday."><span class="pbar-label">N</span><div class="pbar-track"><div class="pbar-fill nadene" style="width:67%"></div></div><span class="pbar-val">10</span></div>
       </div>
     </div>
-    <div class="month h2 planned">
+    <div class="month h2">
       <div class="month-head"><span class="month-name">September</span></div>
       <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="week"><span class="day pad" style="grid-column:1"></span><span class="day" style="grid-column:2">1</span><span class="day" style="grid-column:3">2</span><span class="day" style="grid-column:4">3</span><span class="day" style="grid-column:5">4</span><span class="day" style="grid-column:6">5</span><span class="day" style="grid-column:7">6</span></div>
-      <div class="week"><div class="leave-bar planned" style="grid-column:4 / 6"></div><span class="day" style="grid-column:1">7</span><span class="day" style="grid-column:2">8</span><span class="day" style="grid-column:3">9</span><span class="day planned run-start" style="grid-column:4">10</span><span class="day planned run-end" style="grid-column:5">11</span><span class="day" style="grid-column:6">12</span><span class="day" style="grid-column:7">13</span></div>
+      <div class="week"><div class="leave-bar marked" style="grid-column:4 / 6"></div><span class="day" style="grid-column:1">7</span><span class="day" style="grid-column:2">8</span><span class="day" style="grid-column:3">9</span><span class="day marked run-start" style="grid-column:4">10</span><span class="day marked run-end" style="grid-column:5">11</span><span class="day" style="grid-column:6">12</span><span class="day" style="grid-column:7">13</span></div>
       <div class="week"><span class="day" style="grid-column:1">14</span><span class="day" style="grid-column:2">15</span><span class="day" style="grid-column:3">16</span><span class="day" style="grid-column:4">17</span><span class="day" style="grid-column:5">18</span><span class="day" style="grid-column:6">19</span><span class="day" style="grid-column:7">20</span></div>
-      <div class="week"><span class="day" style="grid-column:1">21</span><span class="day" style="grid-column:2">22</span><span class="day" style="grid-column:3">23</span><span class="day holiday" style="grid-column:4">24</span><span class="day planned" style="grid-column:5">25</span><span class="day" style="grid-column:6">26</span><span class="day" style="grid-column:7">27</span></div>
+      <div class="week"><span class="day" style="grid-column:1">21</span><span class="day" style="grid-column:2">22</span><span class="day" style="grid-column:3">23</span><span class="day holiday" style="grid-column:4">24</span><span class="day marked" style="grid-column:5">25</span><span class="day" style="grid-column:6">26</span><span class="day" style="grid-column:7">27</span></div>
       <div class="week"><span class="day" style="grid-column:1">28</span><span class="day" style="grid-column:2">29</span><span class="day" style="grid-column:3">30</span><span class="day pad" style="grid-column:4"></span><span class="day pad" style="grid-column:5"></span><span class="day pad" style="grid-column:6"></span><span class="day pad" style="grid-column:7"></span></div>
       <div class="pbars">
-        <div class="pbar-row"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill planned" style="width:20%"></div></div><span class="pbar-val">3*</span></div>
-        <div class="pbar-row na"><span class="pbar-label">T</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
-        <div class="pbar-row na"><span class="pbar-label">N</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
+        <div class="pbar-row" title="Recorded: 10–11, 25 Sep"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill ramo" style="width:20%"></div></div><span class="pbar-val">3</span></div>
+        <div class="pbar-row" title="Recorded: 10, 25 Sep"><span class="pbar-label">T</span><div class="pbar-track"><div class="pbar-fill terry" style="width:13%"></div></div><span class="pbar-val">2</span></div>
+        <div class="pbar-row" title="Recorded: 1–4, 18, 25 Sep"><span class="pbar-label">N</span><div class="pbar-track"><div class="pbar-fill nadene" style="width:40%"></div></div><span class="pbar-val">6</span></div>
       </div>
     </div>
-    <div class="month h0 planned">
+    <div class="month h0">
       <div class="month-head"><span class="month-name">October</span></div>
       <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="week"><span class="day pad" style="grid-column:1"></span><span class="day pad" style="grid-column:2"></span><span class="day pad" style="grid-column:3"></span><span class="day" style="grid-column:4">1</span><span class="day" style="grid-column:5">2</span><span class="day" style="grid-column:6">3</span><span class="day" style="grid-column:7">4</span></div>
@@ -1164,38 +1163,38 @@ function toggleTheme(){
       <div class="week"><span class="day" style="grid-column:1">19</span><span class="day" style="grid-column:2">20</span><span class="day" style="grid-column:3">21</span><span class="day" style="grid-column:4">22</span><span class="day" style="grid-column:5">23</span><span class="day" style="grid-column:6">24</span><span class="day" style="grid-column:7">25</span></div>
       <div class="week"><span class="day" style="grid-column:1">26</span><span class="day" style="grid-column:2">27</span><span class="day" style="grid-column:3">28</span><span class="day" style="grid-column:4">29</span><span class="day" style="grid-column:5">30</span><span class="day" style="grid-column:6">31</span><span class="day pad" style="grid-column:7"></span></div>
       <div class="pbars">
-        <div class="pbar-row"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill planned" style="width:0%"></div></div><span class="pbar-val">0*</span></div>
-        <div class="pbar-row na"><span class="pbar-label">T</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
-        <div class="pbar-row na"><span class="pbar-label">N</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
+        <div class="pbar-row" title="No leave recorded in October"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill ramo" style="width:0%"></div></div><span class="pbar-val">0</span></div>
+        <div class="pbar-row" title="Recorded: 16 Oct"><span class="pbar-label">T</span><div class="pbar-track"><div class="pbar-fill terry" style="width:7%"></div></div><span class="pbar-val">1</span></div>
+        <div class="pbar-row" title="Recorded: 2, 20, 23, 26 Oct"><span class="pbar-label">N</span><div class="pbar-track"><div class="pbar-fill nadene" style="width:27%"></div></div><span class="pbar-val">4</span></div>
       </div>
     </div>
-    <div class="month h1 planned">
+    <div class="month h1">
       <div class="month-head"><span class="month-name">November</span></div>
       <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="week"><span class="day pad" style="grid-column:1"></span><span class="day pad" style="grid-column:2"></span><span class="day pad" style="grid-column:3"></span><span class="day pad" style="grid-column:4"></span><span class="day pad" style="grid-column:5"></span><span class="day pad" style="grid-column:6"></span><span class="day" style="grid-column:7">1</span></div>
-      <div class="week"><div class="leave-bar planned" style="grid-column:4 / 6"></div><span class="day" style="grid-column:1">2</span><span class="day" style="grid-column:2">3</span><span class="day holiday" style="grid-column:3" title="Local government elections (effective public holiday)">4</span><span class="day planned run-start" style="grid-column:4">5</span><span class="day planned run-end" style="grid-column:5">6</span><span class="day" style="grid-column:6">7</span><span class="day" style="grid-column:7">8</span></div>
-      <div class="week"><span class="day" style="grid-column:1">9</span><span class="day" style="grid-column:2">10</span><span class="day" style="grid-column:3">11</span><span class="day" style="grid-column:4">12</span><span class="day" style="grid-column:5">13</span><span class="day" style="grid-column:6">14</span><span class="day" style="grid-column:7">15</span></div>
-      <div class="week"><span class="day" style="grid-column:1">16</span><span class="day" style="grid-column:2">17</span><span class="day" style="grid-column:3">18</span><span class="day" style="grid-column:4">19</span><span class="day" style="grid-column:5">20</span><span class="day" style="grid-column:6">21</span><span class="day" style="grid-column:7">22</span></div>
+      <div class="week"><span class="day" style="grid-column:1">2</span><span class="day" style="grid-column:2">3</span><span class="day holiday" style="grid-column:3" title="Local government elections (public holiday)">4</span><span class="day" style="grid-column:4">5</span><span class="day" style="grid-column:5">6</span><span class="day" style="grid-column:6">7</span><span class="day" style="grid-column:7">8</span></div>
+      <div class="week"><span class="day" style="grid-column:1">9</span><span class="day" style="grid-column:2">10</span><span class="day" style="grid-column:3">11</span><span class="day marked" style="grid-column:4">12</span><span class="day" style="grid-column:5">13</span><span class="day" style="grid-column:6">14</span><span class="day" style="grid-column:7">15</span></div>
+      <div class="week"><span class="day" style="grid-column:1">16</span><span class="day" style="grid-column:2">17</span><span class="day" style="grid-column:3">18</span><span class="day" style="grid-column:4">19</span><span class="day marked" style="grid-column:5">20</span><span class="day" style="grid-column:6">21</span><span class="day" style="grid-column:7">22</span></div>
       <div class="week"><span class="day" style="grid-column:1">23</span><span class="day" style="grid-column:2">24</span><span class="day" style="grid-column:3">25</span><span class="day" style="grid-column:4">26</span><span class="day" style="grid-column:5">27</span><span class="day" style="grid-column:6">28</span><span class="day" style="grid-column:7">29</span></div>
       <div class="week"><span class="day" style="grid-column:1">30</span><span class="day pad" style="grid-column:2"></span><span class="day pad" style="grid-column:3"></span><span class="day pad" style="grid-column:4"></span><span class="day pad" style="grid-column:5"></span><span class="day pad" style="grid-column:6"></span><span class="day pad" style="grid-column:7"></span></div>
       <div class="pbars">
-        <div class="pbar-row"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill planned" style="width:13%"></div></div><span class="pbar-val">2*</span></div>
-        <div class="pbar-row na"><span class="pbar-label">T</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
-        <div class="pbar-row na"><span class="pbar-label">N</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
+        <div class="pbar-row" title="Recorded: 12, 20 Nov"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill ramo" style="width:13%"></div></div><span class="pbar-val">2</span></div>
+        <div class="pbar-row" title="No leave recorded in November"><span class="pbar-label">T</span><div class="pbar-track"><div class="pbar-fill terry" style="width:0%"></div></div><span class="pbar-val">0</span></div>
+        <div class="pbar-row" title="Recorded: 26 Nov"><span class="pbar-label">N</span><div class="pbar-track"><div class="pbar-fill nadene" style="width:7%"></div></div><span class="pbar-val">1</span></div>
       </div>
     </div>
-    <div class="month h3 planned">
+    <div class="month h4 planned">
       <div class="month-head"><span class="month-name">December</span></div>
       <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="week"><span class="day pad" style="grid-column:1"></span><span class="day" style="grid-column:2">1</span><span class="day" style="grid-column:3">2</span><span class="day" style="grid-column:4">3</span><span class="day" style="grid-column:5">4</span><span class="day" style="grid-column:6">5</span><span class="day" style="grid-column:7">6</span></div>
       <div class="week"><span class="day" style="grid-column:1">7</span><span class="day" style="grid-column:2">8</span><span class="day" style="grid-column:3">9</span><span class="day" style="grid-column:4">10</span><span class="day" style="grid-column:5">11</span><span class="day" style="grid-column:6">12</span><span class="day" style="grid-column:7">13</span></div>
-      <div class="week"><span class="day" style="grid-column:1">14</span><span class="day" style="grid-column:2">15</span><span class="day holiday" style="grid-column:3">16</span><span class="day" style="grid-column:4">17</span><span class="day planned" style="grid-column:5">18</span><span class="day" style="grid-column:6">19</span><span class="day" style="grid-column:7">20</span></div>
+      <div class="week"><div class="leave-bar planned" style="grid-column:4 / 6"></div><span class="day" style="grid-column:1">14</span><span class="day planned" style="grid-column:2">15</span><span class="day holiday" style="grid-column:3">16</span><span class="day planned run-start" style="grid-column:4">17</span><span class="day planned run-end" style="grid-column:5">18</span><span class="day" style="grid-column:6">19</span><span class="day" style="grid-column:7">20</span></div>
       <div class="week"><div class="leave-bar planned" style="grid-column:1 / 5"></div><span class="day planned run-start" style="grid-column:1">21</span><span class="day planned run-mid" style="grid-column:2">22</span><span class="day planned run-mid" style="grid-column:3">23</span><span class="day planned run-end" style="grid-column:4">24</span><span class="day holiday" style="grid-column:5">25</span><span class="day holiday" style="grid-column:6">26</span><span class="day" style="grid-column:7">27</span></div>
       <div class="week"><div class="leave-bar planned" style="grid-column:1 / 5"></div><span class="day planned run-start" style="grid-column:1">28</span><span class="day planned run-mid" style="grid-column:2">29</span><span class="day planned run-mid" style="grid-column:3">30</span><span class="day planned run-end" style="grid-column:4">31</span><span class="day pad" style="grid-column:5"></span><span class="day pad" style="grid-column:6"></span><span class="day pad" style="grid-column:7"></span></div>
       <div class="pbars">
-        <div class="pbar-row"><span class="pbar-label">R</span><div class="pbar-track"><div class="pbar-fill planned" style="width:60%"></div></div><span class="pbar-val">9*</span></div>
-        <div class="pbar-row na"><span class="pbar-label">T</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
-        <div class="pbar-row na"><span class="pbar-label">N</span><div class="pbar-track"></div><span class="pbar-val na">n/a</span></div>
+        <div class="pbar-row has-upcoming" title="No leave recorded through 10 Dec. Planned: 15, 17–18, 21–24, 28–31 Dec"><span class="pbar-label">R</span><div class="pbar-track split"><div class="pbar-fill ramo" style="width:0%"></div><div class="pbar-fill planned" style="width:73%"></div></div><span class="pbar-val">0 + 11*</span></div>
+        <div class="pbar-row has-upcoming" title="Recorded: 3 Dec. Booked: 14 Dec–8 Jan, including 12 working days in December"><span class="pbar-label">T</span><div class="pbar-track split"><div class="pbar-fill terry" style="width:7%"></div><div class="pbar-fill planned" style="width:80%"></div></div><span class="pbar-val">1 + 12*</span></div>
+        <div class="pbar-row has-upcoming" title="Recorded: 4 Dec. Booked: 16 Dec–10 Jan, including 10 working days in December"><span class="pbar-label">N</span><div class="pbar-track split"><div class="pbar-fill nadene" style="width:7%"></div><div class="pbar-fill planned" style="width:67%"></div></div><span class="pbar-val">1 + 10*</span></div>
       </div>
     </div>
   </div>
@@ -1224,7 +1223,7 @@ function toggleTheme(){
 
 <!-- Note -->
 <div class="note">
-  <strong>Note on methodology:</strong> Days are counted as working days only (Mon–Fri), excluding South African public holidays visible in the calendar (New Year's Day, Human Rights Day, Good Friday, Family Day, Freedom Day, Workers' Day, Youth Day, National Women's Day, Heritage Day, Day of Reconciliation, Christmas Day, Day of Goodwill). Leave types included: Annual Leave, Flexi-Leave, and Sick Leave. "Flexi" single-day entries are counted as 1 working day each. 2026 figures now cover January–August for all three, read directly from the Team Absence Calendar (own view for Ramo, peer view for TB and NB). Exact day-level markers on the calendar grid are shown for Ramo only, since his own-calendar audit confirmed individual dates; TB and NB's June–August figures are accurate monthly totals from clearly legible date-range blocks (e.g. TB 22–26 Jun, NB 10–14 Aug) but aren't marked day-by-day on the shared grid. Ramo's August figure reflects the confirmed 6–7 Aug break, replacing an earlier-proposed 10–14 Aug week that was not taken. September–December 2026 remain unlogged for TB and NB. For Ramo, September, November and December show <strong>planned</strong> (not yet taken) leave in a lighter green, sourced from the 2026 leave plan: 10, 11 &amp; 25 Sep (a long weekend plus the Friday after Heritage Day, 3 days total); 5 &amp; 6 Nov (around the local government elections on Wed 4 Nov, marked as an effective public holiday, 2 days total); and 18, 21, 22, 23, 24, 28, 29, 30 &amp; 31 Dec (a weekend away on the 18th, then the first half of the NYC/Miami/Caribbean trip, 9 days total). The trip runs until landing home on Fri 15 Jan 2027, so January 2027 shows the remaining 10 planned days (4–8 &amp; 11–15 Jan; New Year's Day is a public holiday). Those count against the 2027 leave year, not 2026, and bring the trip to 18 days in total. October shows no planned leave. Figures and bars marked with an asterisk (*) are planned/projected, not confirmed actuals, and should not be read as logged leave. <strong>Note:</strong> actual (28) plus planned (14) totals 42 days against the 45-day annual budget — 3 days remaining.
+  <strong>How days are counted.</strong> Totals include annual, flexi and sick leave on working days and exclude weekends and South African public holidays. The January–July 2026 figures come from the previous calendar capture. Screenshots taken on 10 December refreshed August–December. December totals show recorded leave through 10 December plus upcoming days marked *. The calendar grid shows Ramo’s exact dates. Monthly bars show all three people, with dates from the latest capture in each bar’s tooltip. Ramo’s upcoming dates come from his leave plan. The year-end projections include the December portion of TB and NB’s bookings.
 </div>
 
 </body>
